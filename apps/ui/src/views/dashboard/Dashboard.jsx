@@ -468,7 +468,14 @@ const InlineComponents = ({ items, processes, scale }) => {
           <section key={c.id} className="mt-4" aria-label={cardTitle(c)}>
             {title && !own && <div className="fw-semibold fst-italic mb-2">{title}</div>}
             <div style={{ width: '100%', overflowX: 'auto', overflowY: 'hidden' }}>
-              <ComponentView card={c} processes={processes} title={own ? title : undefined} />
+              {/* both names of the same title: a tabs' row takes `title`, a scene `pageTitle` (its own name was shown instead of
+                  the card's, 2027-01-02) */}
+              <ComponentView
+                card={c}
+                processes={processes}
+                title={own ? title : undefined}
+                pageTitle={own ? (title ? { text: title } : null) : undefined}
+              />
             </div>
           </section>
         )
