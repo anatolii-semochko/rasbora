@@ -45,6 +45,8 @@ const tr = packageT('weather-control')
 
 // the forecast re-read this often (the API fetches it hourly)
 const RELOAD_MS = 10 * 60_000
+// a place just set: the server fetches within seconds - looked at often until the first forecast is there
+const FIRST_RELOAD_MS = 5_000
 const HOURS_AHEAD = 24
 // the scene's thresholds - the config's `scene` over these
 const SCENE_DEFAULTS = {
@@ -129,11 +131,12 @@ const useForecast = (processId) => {
         .catch((err) => setError(err.message)),
     [processId],
   )
+  const waiting = Boolean(forecast) && !forecast.hourly?.length
   useEffect(() => {
     load()
-    const timer = setInterval(load, RELOAD_MS)
+    const timer = setInterval(load, waiting ? FIRST_RELOAD_MS : RELOAD_MS)
     return () => clearInterval(timer)
-  }, [load])
+  }, [load, waiting])
   const refresh = () => {
     setBusy(true)
     request(`/weather-control/${processId}/forecast/refresh`, {

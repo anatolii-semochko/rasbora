@@ -117,6 +117,8 @@ export default function registerWeatherControl(register: any, { apiClient, logge
       zones,
     } = process.config;
 
+    // no station, the forecast alone (the guide's first system) - nothing to run here
+    if (nodeId === undefined && lightDeviceId === undefined && lightLevelDeviceId === undefined) return;
     if (
       nodeId === undefined ||
       lightDeviceId === undefined ||
