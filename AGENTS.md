@@ -10410,6 +10410,9 @@ Rasbora seen from outside (iot AGENTS_TO_DO "А3": one service for the outside i
 adapter per protocol). `apps/interface-service` - a Go service of its own (its own go.mod; CI job, image in
 build-push), separate from the device-service on purpose: a failing or overloaded outside interface must not touch
 the control loop.
+- **A segment under a centre**: kind `central-wish` (`devices/processes/central-wish`, 2027-01-02) - a writable tag's value becomes another
+  process's setting, clamped, written once per new value; the centre is heard by the server process's `lastRequestAt`, its silence -
+  hold, then the site's own value (`wish.ts` pure, tested). Setting it up - its docs/README.md.
 - **The tag map is a process's config**: kind `modbus-server` (`devices/processes/modbus-server` - the schema in
   api.ts, a no-op process.ts so the orchestrator knows the kind, docs/README.md). So the map gets the config
   system as is: the schema check, the section stamps, `config_propose` for the AI, the rights. One process - one

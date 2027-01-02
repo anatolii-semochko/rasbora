@@ -1246,5 +1246,15 @@
   "Click anything with a dot to see what it is.": "Pulse lo que tenga un punto para ver qué es.",
   "Help": "Ayuda",
   "More in the guide": "Más en la guía",
-  "Saved by another version - can be kept or deleted, not applied": "Guardado por otra versión: se puede conservar o eliminar, pero no aplicar"
+  "Saved by another version - can be kept or deleted, not applied": "Guardado por otra versión: se puede conservar o eliminar, pero no aplicar",
+  "Silent after, s": "Sin respuesta tras, s",
+  "Hold the last wish, min": "Mantener el último deseo, min",
+  "Server the centre reads (process)": "Servidor que lee el centro (n.º de proceso)",
+  "Wishes": "Deseos",
+  "Process that follows it": "Proceso que lo sigue",
+  "Added to the value": "Sumar al valor",
+  "Not below": "No menos de",
+  "Not above": "No más de",
+  "Device the centre writes": "Dispositivo en el que escribe el centro",
+  "Own value without the centre": "Valor propio sin el centro"
 }

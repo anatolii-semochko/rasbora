@@ -1,0 +1,5 @@
+{
+  "id": "process-central-wish",
+  "name": "Central Wish",
+  "description": "A wish of the central system for a process of this one: a value the centre writes over Modbus TCP or OPC UA - a target temperature, a battery reserve - becomes the process's own setting, kept within limits set here. The centre silent for longer than allowed - the site's own value comes back. So a site runs by itself and still takes part in a shared plan."
+}

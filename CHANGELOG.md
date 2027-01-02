@@ -5,6 +5,8 @@ them - `docs/DEVELOPMENT_LOG.md`; how everything works - `AGENTS.md`.
 
 ## Unreleased
 
+- A Rasbora under a central one: the new process `central-wish` turns a value the centre writes (Modbus TCP, OPC UA) into another
+  process's setting - within limits set on site; the centre silent - its last wish holds for a while, then the site's own value.
 - The install test (`scripts/install-test/`): the guide's own commands typed on an empty computer, then a browser up to the card on the
   Dashboard; first start, upgrade, aquarium, a new project. On release tags, by hand, and here - `make install-test`.
 - The guide says how to update to a new version.

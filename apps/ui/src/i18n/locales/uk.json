@@ -1246,5 +1246,15 @@
   "Click anything with a dot to see what it is.": "Клацніть будь-що з крапкою, щоб дізнатися, що це.",
   "Help": "Довідка",
   "More in the guide": "Докладніше в гіді",
-  "Saved by another version - can be kept or deleted, not applied": "Збережено іншою версією - можна тримати чи видалити, але не застосувати"
+  "Saved by another version - can be kept or deleted, not applied": "Збережено іншою версією - можна тримати чи видалити, але не застосувати",
+  "Silent after, s": "Мовчить, якщо немає зв'язку, с",
+  "Hold the last wish, min": "Тримати останнє побажання, хв",
+  "Server the centre reads (process)": "Сервер, який читає центр (№ процесу)",
+  "Wishes": "Побажання",
+  "Process that follows it": "Процес, який його виконує",
+  "Added to the value": "Додати до значення",
+  "Not below": "Не нижче",
+  "Not above": "Не вище",
+  "Device the centre writes": "Пристрій, у який пише центр",
+  "Own value without the centre": "Власне значення без центру"
 }
