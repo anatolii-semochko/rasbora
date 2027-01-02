@@ -31,7 +31,8 @@ ORCHESTRATOR_TICK_INTERVAL_MS=1000
 - **De 500 a 5000** ms, un solo valor para todo el sistema; si queda fuera, se
   aplica el límite más cercano. Después reinicie el orquestador y la API.
 - **Más corto** (500) - las alarmas y las órdenes llegan antes, pero el ordenador
-  trabaja más (en la demo, cerca de una sexta parte). Cada 60 ciclos el orquestador escribe en su
+  trabaja más (en la demo, cerca de una sexta parte; en una Raspberry Pi 4 el procesador
+  pasa del 28 % al 40 %, sin saltarse ningún ciclo). Cada 60 ciclos el orquestador escribe en su
   registro la línea "tick load": la media debe quedar muy por debajo del ciclo y
   `skippedTicks`, cerca de cero.
 - **Más largo** (2000 - 5000) - procesos lentos, equipos antiguos, muchísimos

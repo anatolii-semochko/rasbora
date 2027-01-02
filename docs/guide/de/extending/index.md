@@ -52,6 +52,12 @@ Formular unten gehört zur Vorlage `example-threshold-monitor`.
 
 ![Das Formular für einen neuen Prozess: Name, Gruppe, Typ und Einstellungen](screen:library-add-process)
 
+## Tiefer: Code für Ihr eigenes Paket
+
+- [Ein eigenes Panel](ui-panel/) - ein funktionierendes Paket von der ersten Datei bis zur Karte auf dem Dashboard: aktuelle Werte, Anzeige, Diagramm, Knopf.
+- [Fertige UI-Komponenten](ui-components/) - Anzeigen, Diagramme, Tabellen, Fenster und Hooks, die die Oberfläche schon hat: wo sie liegen und wie Sie sie aufrufen.
+- [Ein Prozess im Detail](process-code/) - Befehle, Ereignisse, Verlauf, Meldungen, schwere Berechnungen und Tests.
+
 ## Übersetzungen
 
 Die Texte der Oberfläche sind englische Schlüssel in `t('...')`. Für neuen

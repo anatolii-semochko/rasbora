@@ -53,6 +53,12 @@ formulario de abajo es el de la plantilla `example-threshold-monitor`.
 
 ![El formulario que añade un proceso: el nombre, el grupo, el tipo y los ajustes](screen:library-add-process)
 
+## Más a fondo: el código de su paquete
+
+- [Un panel propio](ui-panel/) - un paquete que funciona, del primer archivo a la tarjeta del Panel: valores en vivo, indicador, gráfico y botón.
+- [Componentes de UI listos](ui-components/) - indicadores, gráficos, tablas, ventanas y hooks que la interfaz ya tiene: dónde están y cómo llamarlos.
+- [Un proceso a fondo](process-code/) - comandos, eventos, historial, mensajes, cálculos pesados y pruebas.
+
 ## Traducciones
 
 Los textos de la interfaz son claves en inglés en `t('...')`. Para código

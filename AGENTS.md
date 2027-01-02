@@ -10029,6 +10029,10 @@ Energy Ledger's README has the details.
   aquarium's, the demo's); the **site's /docs** (rasbora-site
   `scripts/sync-docs.mjs` before every build / dev run); the **AI's docs
   search** (the api image copies `docs/` into `docs-core`).
+- **For developers** (2027-01-02): `docs/guide/extending/` - `ui-panel.md`, `ui-components.md` (the catalogue of the shared UI
+  parts: a new or renamed one in `apps/ui/src/components` / `hooks` gets its line there, 4 languages), `process-code.md`. The code on
+  them is the sample `docs/examples/valve-control/` word for word - change both. The frame `extending-panel` is manual: the sample
+  copied into the demo's `plugins/` with a process "Valve control". Plain markdown only - the app's Docs page shows HTML as text.
 - **A tree** (2026-10-31, the docs grow deeper): a folder is a section, its
   `index.md` - the section's page, any depth (e.g. `energy/index.md`,
   `energy/strategies.md`, `energy/ledger.md`); translations - the same tree

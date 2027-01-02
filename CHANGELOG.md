@@ -13,6 +13,8 @@ them - `docs/DEVELOPMENT_LOG.md`; how everything works - `AGENTS.md`.
   computer - its cabinet's temperature and humidity, the supply and the fan too. The thresholds are set in the process's settings.
 - The history of a process with plain metrics (the control node, the Resource Monitor) was declared and never recorded - it is now; a
   series declared without its period gets a point a minute.
+- The guide for developers goes deeper: a panel of your own, the ready UI components, a process in depth (`docs/guide/extending/`), with a
+  whole sample package (`docs/examples/valve-control/`). A settings form built from a schema takes the package's own translations.
 - The install test (`scripts/install-test/`): the guide's own commands typed on an empty computer, then a browser up to the card on the
   Dashboard; first start, upgrade, aquarium, a new project. On release tags, by hand, and here - `make install-test`.
 - The guide says how to update to a new version.

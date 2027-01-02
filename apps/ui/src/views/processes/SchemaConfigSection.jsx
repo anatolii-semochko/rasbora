@@ -1,10 +1,10 @@
-import React, { useEffect, useId, useState } from 'react'
+import React, { useEffect, useId, useMemo, useState } from 'react'
 import { CButton, CCol, CFormCheck, CFormInput, CFormLabel, CFormSelect, CRow } from '@coreui/react'
 import { cilTrash } from '@coreui/icons'
 import { api } from '../../api/client'
 import IconButton from '../../components/IconButton'
 import SearchChecklist from '../../components/SearchChecklist'
-import { t } from 'src/i18n'
+import { packageT, t } from 'src/i18n'
 
 /**
  * A process's settings built from its kind's config schema (2026-12-18 - the interface adapters'
@@ -294,7 +294,19 @@ const ObjectFields = ({ schema, value, onChange, root, devices }) => {
   )
 }
 
-const SchemaConfigSection = ({ process, extraConfigRef, schema }) => {
+// the schema with its titles in the package's words (its folder is named as the kind), then the core's
+const translated = (node, word) => {
+  if (Array.isArray(node)) return node.map((n) => translated(n, word))
+  if (!node || typeof node !== 'object') return node
+  const out = {}
+  for (const [k, v] of Object.entries(node)) {
+    out[k] = k === 'title' && typeof v === 'string' ? word(v) : translated(v, word)
+  }
+  return out
+}
+
+const SchemaConfigSection = ({ process, extraConfigRef, schema: source }) => {
+  const schema = useMemo(() => translated(source, packageT(process.kind)), [source, process.kind])
   const [config, setConfig] = useState(() => process.config ?? {})
   const [devices, setDevices] = useState(null)
   useEffect(() => {

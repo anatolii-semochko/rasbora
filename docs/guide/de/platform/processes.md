@@ -32,7 +32,8 @@ ORCHESTRATOR_TICK_INTERVAL_MS=1000
 - **500 bis 5000** ms, ein Wert für das ganze System; liegt er außerhalb, gilt die
   nächste Grenze. Starten Sie danach den Orchestrator und die API neu.
 - **Kürzer** (500) - Alarme und Befehle kommen schneller, der Computer arbeitet
-  dafür mehr (in der Demo etwa ein Sechstel). Alle 60 Takte schreibt der Orchestrator die Zeile
+  dafür mehr (in der Demo etwa ein Sechstel; auf einem Raspberry Pi 4 ist der Prozessor zu 40 %
+  statt 28 % ausgelastet, kein Takt fällt aus). Alle 60 Takte schreibt der Orchestrator die Zeile
   "tick load" ins Protokoll: Der Mittelwert soll deutlich unter dem Takt liegen,
   `skippedTicks` nahe null.
 - **Länger** (2000 - 5000) - langsame Prozesse, alte Geräte, sehr viele Geräte, ein

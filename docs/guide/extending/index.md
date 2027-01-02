@@ -50,6 +50,12 @@ comes from the template `example-threshold-monitor`.
 
 ![The form that adds a process: the name, the group, the type and the settings](screen:library-add-process)
 
+## Deeper: code for your own package
+
+- [A panel of your own](ui-panel/) - one working package from the first file to a card on the Dashboard: live values, a gauge, a chart, a button.
+- [Ready UI components](ui-components/) - gauges, charts, tables, popups and hooks the interface already has: where they are and how to call them.
+- [A process in depth](process-code/) - commands, events, history, messages, heavy calculations and tests.
+
 ## Translations
 
 The interface's texts are English keys in `t('...')`. For new code:
