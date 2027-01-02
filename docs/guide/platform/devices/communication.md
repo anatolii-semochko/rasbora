@@ -113,6 +113,13 @@ command log ("via" the process), through the forbidden states and interlocks.
 The port is published on this machine only, unless `MODBUS_SERVER_BIND` names
 the network's address.
 
+**This system under another one.** A central Rasbora, a SCADA or a PLC can ask
+for a value while the decision stays here. The centre writes its wish into a
+Set point device; the **Central Wish** process checks it against your limits and
+puts it into another process's setting, a heater's temperature for example. If
+the centre goes silent, the last wish holds for the time you set (10 minutes by
+default), then the site's own value comes back.
+
 The gear of a map's row opens its process's settings right on this tab: the
 unit ID (the group and the node, the folder, the bus and the node ID), writes
 on or off, and the tags - each with its device, found by a part of its name or
