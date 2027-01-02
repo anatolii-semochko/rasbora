@@ -11,7 +11,8 @@ them - `docs/DEVELOPMENT_LOG.md`; how everything works - `AGENTS.md`.
   no command.
 - Resource Monitor: a gauge with its warning / error zones and the day's chart for each reading; where a control node watches the
   computer - its cabinet's temperature and humidity, the supply and the fan too. The thresholds are set in the process's settings.
-- The history of a process with plain metrics (the control node, the Resource Monitor) was declared and never recorded - it is now.
+- The history of a process with plain metrics (the control node, the Resource Monitor) was declared and never recorded - it is now; a
+  series declared without its period gets a point a minute.
 - The install test (`scripts/install-test/`): the guide's own commands typed on an empty computer, then a browser up to the card on the
   Dashboard; first start, upgrade, aquarium, a new project. On release tags, by hand, and here - `make install-test`.
 - The guide says how to update to a new version.

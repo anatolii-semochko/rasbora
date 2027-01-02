@@ -110,6 +110,48 @@
     ]
   },
   {
+    "name": "resource-monitor",
+    "path": "/dashboard/6",
+    "width": 1500,
+    "height": 1200,
+    "waitMs": 3000
+  },
+  {
+    "name": "resource-monitor-node",
+    "path": "/dashboard/6",
+    "width": 1300,
+    "height": 1300,
+    "waitMs": 3000,
+    "js": "document.querySelectorAll('.resource-monitor .resource-tiles')[1]?.setAttribute('data-shot','node')",
+    "clip": "[data-shot=node]"
+  },
+  {
+    "name": "resource-monitor-settings",
+    "path": "/processes",
+    "width": 1300,
+    "height": 900,
+    "steps": [
+      {
+        "js": "(()=>{const i=[...document.querySelectorAll('input')].find(e=>/search/i.test(e.placeholder));Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'Resource Monitor');i.dispatchEvent(new Event('input',{bubbles:true}))})()"
+      },
+      {
+        "wait": 1500
+      },
+      {
+        "js": "[...document.querySelectorAll('tr')].find(r=>/Resource Monitor/.test(r.textContent))?.querySelectorAll('button')[1].click()"
+      },
+      {
+        "wait": 1500
+      },
+      {
+        "js": "[...document.querySelectorAll('.modal.show button')].find(b=>/Configuration/.test(b.textContent))?.click()"
+      },
+      {
+        "wait": 1000
+      }
+    ]
+  },
+  {
     "name": "communication-buses",
     "path": "/communication?tab=buses",
     "waitMs": 4000

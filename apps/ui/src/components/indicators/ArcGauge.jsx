@@ -13,9 +13,9 @@ import { GAUGE_MUTED_COLORS, GAUGE_ZONE_COLORS, zoneAt } from './PrecisionRoundG
 const START = 150 // degrees, screen coordinates (y down): lower left
 const SWEEP = 240
 const R_VALUE = 61
-const VALUE_W = 19 // the value - the first thing the eye finds
-const R_ZONES = 77
-const R_NAMES = 88
+const VALUE_W = 16 // the value - the first thing the eye finds
+const R_ZONES = 76
+const R_NAMES = 87
 const GAP = 1.2 // degrees between two zones
 
 const polar = (deg, radius) => {

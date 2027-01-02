@@ -69,3 +69,17 @@ tarjeta del acuario -> Servicio).
 Aquí están también los ajustes del sistema: niveles de mensajes (pitidos,
 repeticiones), grupos de mensajes y tiempos de señal, umbrales de heartbeat,
 registro de datos.
+
+## El monitor de recursos
+
+El proceso **Resource Monitor** vigila el ordenador en el que funciona Rasbora: procesador, memoria, disco y temperatura. Su panel se abre en el Panel (**Sistema**) y aquí, en la fila del propio proceso.
+
+![El monitor de recursos: el ordenador y su nodo de control](screen:resource-monitor)
+
+- **El indicador** - el valor de ahora. El anillo fino muestra las zonas: verde, todo bien; amarilla, aviso; roja, error.
+- **El gráfico** - lo que va de día, con los mismos límites en líneas discontinuas. Pase el ratón por la línea para ver el valor exacto.
+- **El nodo de control** - si en el armario hay una placa de control, se suman sus datos: temperatura y humedad del armario, la alimentación de 5 V y el ventilador. Sus límites se fijan en el proceso **Control Node**.
+
+Los límites del ordenador están en los ajustes del proceso, pestaña **Configuración**. Ahí también se indica cuánto tiempo debe pasar un valor del límite antes de que llegue un mensaje: un pico breve todavía no es un problema.
+
+![Los límites en los ajustes del proceso](screen:resource-monitor-settings)
