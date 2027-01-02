@@ -33,3 +33,6 @@ pnpm-debug.log*
 *.zip
 # except the boards' fabrication archives (Gerbers) - published with the package (the site serves them)
 !devices/**/pcb/fabrication/*.zip
+
+# the install test's pictures and logs (scripts/install-test/local.sh)
+.install-test/

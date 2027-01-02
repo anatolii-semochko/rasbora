@@ -36,12 +36,12 @@ fi
 # are ever expected to contain spaces, so this sidesteps the problem
 # entirely rather than trying to be a general dotenv parser.
 env_var() {
-  grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2-
+  grep -m1 "^$1=" "$ENV_FILE" | cut -d= -f2- || true # a setting this .env does not have yet
 }
 
 SLUG=$(env_var SLUG)
 
-PORT_VARS="POSTGRES_HOST_PORT ORCHESTRATOR_PORT API_PORT UI_PORT EDGEX_METADATA_HOST_PORT DEVICE_MQTT_HOST_PORT"
+PORT_VARS="POSTGRES_HOST_PORT ORCHESTRATOR_PORT API_PORT UI_PORT EDGEX_METADATA_HOST_PORT DEVICE_MQTT_HOST_PORT MODBUS_SERVER_HOST_PORT OPCUA_SERVER_HOST_PORT"
 
 is_port_free() {
   # Plain TCP connect attempt via bash's /dev/tcp - no extra dependency
@@ -114,7 +114,7 @@ case "$mode" in
       echo "check-ports: WARNING - could not find a free port near $var=$current within 50 tries, leaving as-is - check manually before make up-all." >&2
     fi
   done
-  [ "$changed" -eq 1 ] && echo "check-ports: .env updated."
+  if [ "$changed" -eq 1 ]; then echo "check-ports: .env updated."; fi
   ;;
 --check)
   for var in $PORT_VARS; do

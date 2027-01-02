@@ -1,4 +1,4 @@
-.PHONY: env rename-stack up down up-all down-all build logs ps restart edgex-up edgex-down sh new-project add-process-kind
+.PHONY: install-test env rename-stack up down up-all down-all build logs ps restart edgex-up edgex-down sh new-project add-process-kind
 
 COMPOSE_FILES      := -f docker-compose.yml
 COMPOSE_FILES_FULL := -f docker-compose.yml -f docker-compose.edgex.yml
@@ -65,3 +65,8 @@ sh:
 
 restart:
 	$(COMPOSE_FULL) restart
+
+## Does it start by its own instructions? Clone -> start -> browser -> Dashboard, in a Docker of its own
+## (scripts/install-test/README.md). Usage: make install-test [SCENARIO=first-start]
+install-test:
+	@scripts/install-test/local.sh $(SCENARIO)

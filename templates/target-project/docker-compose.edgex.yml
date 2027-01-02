@@ -91,7 +91,7 @@ services:
     logging: *logging
     container_name: __SLUG__-edgex-names
     build:
-      context: ${RASBORA_SOURCE_PATH:-${NEXUS_EDGE_SOURCE_PATH}}
+      context: ${RASBORA_SOURCE_PATH}
       dockerfile: apps/api/Dockerfile
     restart: "no"
     depends_on:

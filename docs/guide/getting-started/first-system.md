@@ -106,6 +106,19 @@ command printed and the output of `make ps`. A first start that fails is a bug.
 
 `make down-all` stops everything; the data stays for the next `make up-all`.
 
+## Update to a new version
+
+In the folder `rasbora`:
+
+```
+git pull
+make up-all
+```
+
+The settings in `.env`, the data and your Dashboard stay; the database is
+brought up to date at the start. Before a big step save the settings to a
+file: **Service** -> **Database** -> **Download State**.
+
 ## Where to go next
 
 - [Your equipment](../your-equipment/) - the same steps for a real machine:

@@ -106,6 +106,20 @@ letzten Zeilen des Befehls und die Ausgabe von `make ps` bei. Ein misslungener e
 
 `make down-all` hält alles an; die Daten bleiben bis zum nächsten `make up-all`.
 
+## Auf eine neue Version aktualisieren
+
+Im Ordner `rasbora`:
+
+```
+git pull
+make up-all
+```
+
+Die Einstellungen in `.env`, die Daten und Ihr Dashboard bleiben; die Datenbank
+bringt sich beim Start selbst auf den neuen Stand. Vor einem großen Schritt
+speichern Sie die Einstellungen in einer Datei: **Service** -> **Datenbank** ->
+**Zustand herunterladen**.
+
 ## Wie es weitergeht
 
 - [Ihre Ausrüstung](../your-equipment/) - dieselben Schritte für eine echte

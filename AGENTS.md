@@ -1341,6 +1341,10 @@ port (`scripts/check-ports.sh` - the ports come from `docker compose config`,
 the stack's own containers do not count) and stop before the build; after the
 start `scripts/wait-ready.sh [folder]` waits for the API and the interface and
 prints the address (a target project's `make up-all` calls it too).
+**Does the instruction still work** - `make install-test` (`scripts/install-test/`, 2027-01-02): a container with a Docker of its
+own, the commands read from `first-system.md` and the aquarium's README, a headless Chrome by the written names of the
+buttons. Renamed a button, a field or a heading ("Start it", "Sign in", "Update...", "Quick start") - the test
+says so. GitHub runs it on tags `v*` and by hand (`install-test.yml`).
 `CONTRIBUTING.md` holds the first tasks: take a done one out, keep each true.
 
 Postgres is reachable from the host (not just from other containers) at
