@@ -43,6 +43,41 @@ func coerceToValueType(valueType string, value any) (any, error) {
 		}
 		return uint32(n), nil
 
+	case common.ValueTypeInt8:
+		n, err := toInt64(value)
+		if err != nil {
+			return nil, err
+		}
+		return int8(n), nil
+
+	case common.ValueTypeInt16:
+		n, err := toInt64(value)
+		if err != nil {
+			return nil, err
+		}
+		return int16(n), nil
+
+	case common.ValueTypeInt64:
+		n, err := toInt64(value)
+		if err != nil {
+			return nil, err
+		}
+		return int64(n), nil
+
+	case common.ValueTypeUint8:
+		n, err := toInt64(value)
+		if err != nil {
+			return nil, err
+		}
+		return uint8(n), nil
+
+	case common.ValueTypeUint64:
+		n, err := toInt64(value)
+		if err != nil {
+			return nil, err
+		}
+		return uint64(n), nil
+
 	case common.ValueTypeFloat32:
 		f, err := toFloat64(value)
 		if err != nil {
@@ -80,6 +115,12 @@ func toInt64(value any) (int64, error) {
 		// params[i].Value as-is) - not the generic int/float64 a fresh
 		// YAML-seeded value would arrive as. Both shapes must be
 		// accepted, not just the seed-time one.
+		return int64(v), nil
+	case int8:
+		return int64(v), nil
+	case int16:
+		return int64(v), nil
+	case uint8:
 		return int64(v), nil
 	case uint16:
 		return int64(v), nil
