@@ -17,6 +17,7 @@ At the centre the tags are ordinary Modbus devices (`transport: { type: "modbus"
 
 - **The centre speaks** - its value, within `min` / `max`; outside - the nearest limit and a warning.
 - **The centre is silent** for `silentAfterS` - its last wish holds for `holdMin`, then `own` comes back. Heard is any
-  request to the server: the centre polls all the time. A restart of the centre is usually shorter than the hold.
+  request to the server, so the centre has to read at least one tag more often than that: a process there uses it, or its
+  logging is on. A restart of the centre is usually shorter than the hold.
 - **It is back** - the value in the device is used again at once.
 - **A person here** may change the setting: it stays until the value changes next. The command log shows both.

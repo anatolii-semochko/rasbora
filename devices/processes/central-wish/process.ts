@@ -3,7 +3,7 @@
  * /architectures/reliability/). The centre writes a value to a device that is a writable tag of the Modbus TCP / OPC UA
  * server here; this process makes it a setting of another process (wish.ts):
  *  - within `min` / `max`; outside - the nearest limit and a warning;
- *  - the centre is heard by its requests (the server process's `lastRequestAt` - it polls all the time). Silent - its last
+ *  - the centre is heard by its requests (the server process's `lastRequestAt` - something there has to read a tag). Silent - its last
  *    wish holds for `holdMin`, then the site's `own` value;
  *  - a setting is written once per new value: what a person changes here afterwards stays until the next wish.
  */
@@ -43,8 +43,9 @@ export default function registerCentralWish(register: any, { apiClient, logger, 
     const applied: Record<string, number> = { ...(process.metrics?.applied ?? {}) };
     const rows = [];
     for (const wish of wishes) {
-      const raw = values[wish.deviceId]?.value;
-      const asked = typeof raw === "number" ? raw : null;
+      // `state` - somebody commanded it; anything else is the device's initial value, not a wish
+      const got = values[wish.deviceId];
+      const asked = got?.source === "state" && typeof got.value === "number" ? got.value : null;
       const { value, limited } = valueOf(wish, asked, source);
       const key = `${wish.processId}:${wish.setting}`;
       if (limited) warnings.push({ code: `limited:${key}`.slice(0, 120), level: 1, ...wem("{{name}}: the centre asks for {{asked}}, {{value}} is allowed", { name: wish.name, asked, value }) });
