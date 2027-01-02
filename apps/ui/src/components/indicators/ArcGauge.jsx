@@ -12,9 +12,10 @@ import { GAUGE_MUTED_COLORS, GAUGE_ZONE_COLORS, zoneAt } from './PrecisionRoundG
 
 const START = 150 // degrees, screen coordinates (y down): lower left
 const SWEEP = 240
-const R_VALUE = 62
-const R_ZONES = 75
-const R_NAMES = 86
+const R_VALUE = 61
+const VALUE_W = 19 // the value - the first thing the eye finds
+const R_ZONES = 77
+const R_NAMES = 88
 const GAP = 1.2 // degrees between two zones
 
 const polar = (deg, radius) => {
@@ -43,7 +44,7 @@ const ArcGauge = ({ value, limits, unit, decimals = 0, icon, label, title }) => 
   const cuts = [min, ...thresholds.map(([v]) => v), max].sort((a, b) => a - b)
   return (
     <svg
-      viewBox="-102 -98 204 154"
+      viewBox="-106 -100 212 158"
       role="img"
       aria-label={`${label}: ${has ? `${value.toFixed(decimals)} ${unit}` : '-'}`}
       style={{ width: '100%', height: 'auto', display: 'block' }}
@@ -54,7 +55,7 @@ const ArcGauge = ({ value, limits, unit, decimals = 0, icon, label, title }) => 
         fill="none"
         stroke="var(--cui-body-color)"
         strokeOpacity="0.08"
-        strokeWidth="13"
+        strokeWidth={VALUE_W}
         strokeLinecap="round"
       />
       {has && at(value) > START + 0.5 && (
@@ -62,7 +63,7 @@ const ArcGauge = ({ value, limits, unit, decimals = 0, icon, label, title }) => 
           d={arc(START, at(value), R_VALUE)}
           fill="none"
           stroke={color}
-          strokeWidth="13"
+          strokeWidth={VALUE_W}
           strokeLinecap="round"
         />
       )}

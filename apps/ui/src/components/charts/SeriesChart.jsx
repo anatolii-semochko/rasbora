@@ -63,7 +63,7 @@ const niceLimit = (v) => {
 }
 
 const LIMIT_COLORS = { warning: 'var(--cui-warning)', critical: 'var(--cui-danger)' }
-const AXIS_TEXT_H = 9 // the axis's texts closer than this overlap, px
+const AXIS_TEXT_H = 11 // the axis's texts closer than this overlap, px
 // whose value is written on the axis first: a critical limit before a warning
 const outranks = (a, b) => !a.points && a.level === 'critical' && b.level !== 'critical'
 const LIMIT_REACH = 2 // a limit within this many times the day's reach widens the axis to show it
