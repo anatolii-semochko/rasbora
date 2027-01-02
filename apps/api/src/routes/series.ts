@@ -49,6 +49,9 @@ const toSeries = (r: SeriesRow) => ({
   staleS: r.stale_s,
 });
 
+// a period series declared without its period - a point a minute
+const DEFAULT_PERIOD_S = 60;
+
 interface Declared {
   valueKey: string;
   name: string;
@@ -81,11 +84,14 @@ export async function seriesRoutes(app: FastifyInstance): Promise<void> {
     if (!Number.isInteger(processId) || !Array.isArray(items)) return reply.code(400).send({ error: "processId and items are required" });
     for (const it of items) {
       if (!it?.valueKey || !it.name) continue;
+      const mode = it.mode ?? "period";
       await pool.query(
         `INSERT INTO series (key, name, unit, process_id, value_key, kind, mode, period_s, deadband, max_interval_s, stale_s)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-         ON CONFLICT (key) DO UPDATE SET name = $2, unit = $3, kind = $6, updated_at = now()
-         WHERE series.name IS DISTINCT FROM $2 OR series.unit IS DISTINCT FROM $3 OR series.kind IS DISTINCT FROM $6`,
+         ON CONFLICT (key) DO UPDATE SET name = $2, unit = $3, kind = $6, updated_at = now(),
+           period_s = CASE WHEN series.mode = 'period' THEN coalesce(series.period_s, $8) ELSE series.period_s END
+         WHERE series.name IS DISTINCT FROM $2 OR series.unit IS DISTINCT FROM $3 OR series.kind IS DISTINCT FROM $6
+            OR (series.mode = 'period' AND series.period_s IS NULL)`,
         [
           `process:${processId}:${it.valueKey}`,
           it.name,
@@ -93,8 +99,9 @@ export async function seriesRoutes(app: FastifyInstance): Promise<void> {
           processId,
           it.valueKey,
           it.kind ?? "gauge",
-          it.mode ?? "period",
-          it.periodS ?? null,
+          mode,
+          // the logger skips a period series without its period - one declared without it gets the default
+          it.periodS ?? (mode === "period" ? DEFAULT_PERIOD_S : null),
           it.deadband ?? null,
           it.maxIntervalS ?? null,
           it.staleS ?? null,

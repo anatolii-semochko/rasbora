@@ -1,0 +1,19 @@
+{
+  "Band, °C": "Toleranz, °C",
+  "No temperature reading": "Kein Temperaturwert",
+  "Open for 10 min": "Für 10 min öffnen",
+  "Open the valve for 10 minutes?": "Ventil für 10 Minuten öffnen?",
+  "Target": "Solltemperatur",
+  "Target, °C": "Solltemperatur, °C",
+  "Temperature": "Temperatur",
+  "Temperature now": "Temperatur jetzt",
+  "Temperature sensor, id": "Temperatursensor, ID",
+  "Temperature, °C": "Temperatur, °C",
+  "Valve": "Ventil",
+  "Valve control": "Ventilsteuerung",
+  "Valve, id": "Ventil, ID",
+  "Warning below, °C": "Warnen unter, °C",
+  "closed": "zu",
+  "opened": "offen",
+  "{{t}} °C - colder than {{min}} °C": "{{t}} °C - kälter als {{min}} °C"
+}

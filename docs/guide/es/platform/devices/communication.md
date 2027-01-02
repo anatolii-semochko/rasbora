@@ -126,6 +126,14 @@ registro de comandos ("via" el proceso), a través de los estados prohibidos y
 los enclavamientos. El puerto solo se publica en esta máquina, salvo que
 `MODBUS_SERVER_BIND` indique la dirección de la red.
 
+**Este sistema bajo otro.** Una Rasbora central, un SCADA o un PLC puede pedir
+un valor, pero la decisión se toma aquí. El centro escribe su deseo en un
+dispositivo Set point. El proceso **Central Wish** lo compara con los límites
+que usted fijó y lo anota en el ajuste de otro proceso, por ejemplo la
+temperatura de un calentador. Si el centro calla, el último deseo se mantiene el
+tiempo que usted indicó (10 minutos si no lo cambia) y después vuelve el valor
+propio.
+
 El engranaje de la fila de un mapa abre los ajustes de su proceso en esta
 misma pestaña: el unit ID (el grupo y el nodo, la carpeta, el bus y el node
 ID), las escrituras activadas o no y las etiquetas, cada una con su

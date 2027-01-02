@@ -988,3 +988,56 @@ body:has([data-help-dot]) .help-hint {
     border-radius: 0.75rem 0.75rem 0 0;
   }
 }
+
+// The Resource Monitor (views/processes/ResourceMonitorPanel.jsx): a tile per reading - the gauge and
+// beside it the day's chart; in a narrow place the chart goes under the gauge.
+.resource-monitor {
+  display: grid;
+  gap: 1rem;
+  padding: 0 0 1rem;
+}
+.resource-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr));
+  gap: 1rem;
+}
+.resource-tile {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--cui-body-bg);
+  border: 1px solid var(--cui-border-color);
+  border-radius: var(--cui-border-radius-lg);
+}
+.resource-gauge {
+  flex: 0 0 190px;
+  text-align: center;
+}
+.resource-chart {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+@container (max-width: 480px) {
+  .resource-gauge {
+    flex: 1 1 100%;
+  }
+  .resource-gauge > svg {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+  .resource-chart {
+    flex: 1 1 100%;
+  }
+}
+.resource-avatar {
+  // a size of its own - the card's picture block scales it (StretchBox)
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  gap: 6px 10px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.1;
+}

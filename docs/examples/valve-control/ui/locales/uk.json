@@ -1,0 +1,19 @@
+{
+  "Band, °C": "Допуск, °C",
+  "No temperature reading": "Немає показника температури",
+  "Open for 10 min": "Відкрити на 10 хв",
+  "Open the valve for 10 minutes?": "Відкрити клапан на 10 хвилин?",
+  "Target": "Задана температура",
+  "Target, °C": "Задана температура, °C",
+  "Temperature": "Температура",
+  "Temperature now": "Температура зараз",
+  "Temperature sensor, id": "Датчик температури, id",
+  "Temperature, °C": "Температура, °C",
+  "Valve": "Клапан",
+  "Valve control": "Керування клапаном",
+  "Valve, id": "Клапан, id",
+  "Warning below, °C": "Попереджати нижче, °C",
+  "closed": "закрито",
+  "opened": "відкрито",
+  "{{t}} °C - colder than {{min}} °C": "{{t}} °C - холодніше за {{min}} °C"
+}

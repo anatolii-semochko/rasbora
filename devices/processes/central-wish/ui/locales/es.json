@@ -1,0 +1,6 @@
+{
+  "The centre is silent - its last wish holds": "El centro no responde: sigue vigente su último deseo",
+  "The centre is silent - the site's own values are used": "El centro no responde: se usan los valores propios de la instalación",
+  "{{name}}: the centre asks for {{asked}}, {{value}} is allowed": "{{name}}: el centro pide {{asked}}, se permite {{value}}",
+  "{{name}}: its process is not there": "{{name}}: no existe el proceso que debe cumplirlo"
+}

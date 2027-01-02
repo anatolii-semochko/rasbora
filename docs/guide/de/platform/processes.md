@@ -32,7 +32,8 @@ ORCHESTRATOR_TICK_INTERVAL_MS=1000
 - **500 bis 5000** ms, ein Wert für das ganze System; liegt er außerhalb, gilt die
   nächste Grenze. Starten Sie danach den Orchestrator und die API neu.
 - **Kürzer** (500) - Alarme und Befehle kommen schneller, der Computer arbeitet
-  dafür mehr (in der Demo etwa ein Sechstel). Alle 60 Takte schreibt der Orchestrator die Zeile
+  dafür mehr (in der Demo etwa ein Sechstel; auf einem Raspberry Pi 4 ist der Prozessor zu 40 %
+  statt 28 % ausgelastet, kein Takt fällt aus). Alle 60 Takte schreibt der Orchestrator die Zeile
   "tick load" ins Protokoll: Der Mittelwert soll deutlich unter dem Takt liegen,
   `skippedTicks` nahe null.
 - **Länger** (2000 - 5000) - langsame Prozesse, alte Geräte, sehr viele Geräte, ein
@@ -72,3 +73,17 @@ Dashboard (die Karte des Aquariums -> Service).
 Hier liegen auch die Systemeinstellungen: Meldungsstufen (Signaltöne,
 Wiederholungen), Meldungsgruppen und Signalzeiten, Heartbeat-Schwellen,
 Datenprotokollierung.
+
+## Der Ressourcenmonitor
+
+Der Prozess **Resource Monitor** beobachtet den Computer, auf dem Rasbora läuft: Prozessor, Speicher, Festplatte, Temperatur. Sein Panel öffnen Sie auf dem Dashboard (**System**) oder hier in der Zeile des Prozesses.
+
+![Der Ressourcenmonitor: der Computer und sein Kontrollknoten](screen:resource-monitor)
+
+- **Die Anzeige** - der Wert in diesem Moment. Der schmale Ring zeigt die Zonen: grün - alles in Ordnung, gelb - Warnung, rot - Fehler.
+- **Das Diagramm** - der bisherige Tag, dieselben Grenzen als gestrichelte Linien. Zeigen Sie auf die Linie, um den genauen Wert zu sehen.
+- **Der Kontrollknoten** - sitzt eine Kontrollplatine im Schaltschrank, kommen ihre Werte dazu: Temperatur und Luftfeuchte im Schrank, die 5-V-Versorgung, der Lüfter. Ihre Grenzen legen Sie im Prozess **Control Node** fest.
+
+Die Grenzen des Computers stehen in den Einstellungen des Prozesses, Reiter **Konfiguration**. Dort legen Sie auch fest, wie lange ein Wert über der Grenze bleiben muss, bis eine Meldung kommt: Eine kurze Spitze ist noch kein Problem.
+
+![Die Grenzen in den Einstellungen des Prozesses](screen:resource-monitor-settings)

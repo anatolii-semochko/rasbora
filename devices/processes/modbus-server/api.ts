@@ -16,7 +16,7 @@ const TAG = {
     // holding / input - 16-bit registers; coil / discrete - one bit (a boolean device)
     table: { title: "Table", enum: ["holding", "input", "coil", "discrete"], default: "holding" },
     // the 0-based protocol address (the "40001"-style reference numbers are not used)
-    register: { title: "Register", type: "integer", minimum: 0, maximum: 65535 },
+    register: { title: "Register No.", type: "integer", minimum: 0, maximum: 65535 },
     rawType: { title: "Raw type", enum: ["int16", "uint16", "int32", "uint32", "float32"], default: "float32" },
     // big - the high word first (the common default), little - the low word first
     wordOrder: { title: "Word order", enum: ["big", "little"], default: "big" },

@@ -16,6 +16,7 @@
 import { apiClient, type SeriesRecord } from "../apiClient.js";
 import { onEntityChange } from "../changeEvents.js";
 import { tickProcesses } from "../tickProcesses.js";
+import { pathValue } from "./seriesValue.js";
 
 const LOG_INTERVAL_MS = 5_000;
 // the series list is dropped when a series changes (a declared one, a
@@ -35,11 +36,6 @@ const numberOf = (v: unknown): number | null => {
   if (typeof v === "boolean") return v ? 1 : 0;
   const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
   return Number.isFinite(n) ? n : null;
-};
-
-const pathValue = (metrics: unknown, key: string): unknown => {
-  const values = (metrics as { values?: Record<string, unknown> } | null | undefined)?.values;
-  return values ? values[key] : undefined;
 };
 
 export async function logSeries(): Promise<void> {

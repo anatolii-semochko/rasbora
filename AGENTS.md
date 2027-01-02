@@ -1373,6 +1373,16 @@ a problem that cost us time and can happen to others gets a row. No error number
 
 ## 21. Resource Monitor (`resource-monitor` process kind)
 
+**The panel (redone 2027-01-02, the user)**: `ResourceMonitorPanel.jsx` - a tile per reading: `ArcGauge` (the value's arc in
+its zone's colour, the outer ring of the zones cut at the thresholds) and the day's `SeriesChart` with the same thresholds
+(`range` - a fixed axis, `refreshMs`, `tint`, `summary`). The readings - `resourceGauges.jsx`: the computer's, and where a
+`control-node` process exists its enclosure temperature / humidity, supply, fan with THAT process's own thresholds (only drawn
+here, nothing raised twice). The thresholds are edited in the process's settings (`ResourceMonitorSettingsSection.jsx`,
+Configuration), no longer on the panel. History: the process declares its series (`cpu`, `ram`, `temp` - a minute, `disk` -
+ten); the seriesLogger reads `metrics.values[key]`, else `metrics[key]` (`seriesValue.ts` - before it a process with plain
+metrics, the control node too, declared its series and never got a point). The Dashboard avatar - the computer's gauges.
+Older notes below about the live in-memory chart and the panel's steppers are history.
+
 A permanent host-health process (`apps/orchestrator/src/processes/
 resourceMonitor.ts`) — CPU/RAM/disk load, seeded by `apps/api/migrations/
 ..._seed-resource-monitor-process.ts` into a new "System" group, no
@@ -10019,6 +10029,10 @@ Energy Ledger's README has the details.
   aquarium's, the demo's); the **site's /docs** (rasbora-site
   `scripts/sync-docs.mjs` before every build / dev run); the **AI's docs
   search** (the api image copies `docs/` into `docs-core`).
+- **For developers** (2027-01-02): `docs/guide/extending/` - `ui-panel.md`, `ui-components.md` (the catalogue of the shared UI
+  parts: a new or renamed one in `apps/ui/src/components` / `hooks` gets its line there, 4 languages), `process-code.md`. The code on
+  them is the sample `docs/examples/valve-control/` word for word - change both. The frame `extending-panel` is manual: the sample
+  copied into the demo's `plugins/` with a process "Valve control". Plain markdown only - the app's Docs page shows HTML as text.
 - **A tree** (2026-10-31, the docs grow deeper): a folder is a section, its
   `index.md` - the section's page, any depth (e.g. `energy/index.md`,
   `energy/strategies.md`, `energy/ledger.md`); translations - the same tree
@@ -10410,6 +10424,9 @@ Rasbora seen from outside (iot AGENTS_TO_DO "А3": one service for the outside i
 adapter per protocol). `apps/interface-service` - a Go service of its own (its own go.mod; CI job, image in
 build-push), separate from the device-service on purpose: a failing or overloaded outside interface must not touch
 the control loop.
+- **A segment under a centre**: kind `central-wish` (`devices/processes/central-wish`, 2027-01-02) - a writable tag's value becomes another
+  process's setting, clamped, written once per new value; the centre is heard by the server process's `lastRequestAt`, its silence -
+  hold, then the site's own value (`wish.ts` pure, tested). Setting it up - its docs/README.md.
 - **The tag map is a process's config**: kind `modbus-server` (`devices/processes/modbus-server` - the schema in
   api.ts, a no-op process.ts so the orchestrator knows the kind, docs/README.md). So the map gets the config
   system as is: the schema check, the section stamps, `config_propose` for the AI, the rights. One process - one

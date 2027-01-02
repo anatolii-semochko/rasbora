@@ -5,6 +5,16 @@ them - `docs/DEVELOPMENT_LOG.md`; how everything works - `AGENTS.md`.
 
 ## Unreleased
 
+- A Rasbora under a central one: the new process `central-wish` turns a value the centre writes (Modbus TCP, OPC UA) into another
+  process's setting - within limits set on site; the centre silent - its last wish holds for a while, then the site's own value.
+- A virtual device gets its initial value when it is added or switched from a real one: without it EdgeX soon marked it DOWN and it took
+  no command.
+- Resource Monitor: a gauge with its warning / error zones and the day's chart for each reading; where a control node watches the
+  computer - its cabinet's temperature and humidity, the supply and the fan too. The thresholds are set in the process's settings.
+- The history of a process with plain metrics (the control node, the Resource Monitor) was declared and never recorded - it is now; a
+  series declared without its period gets a point a minute.
+- The guide for developers goes deeper: a panel of your own, the ready UI components, a process in depth (`docs/guide/extending/`), with a
+  whole sample package (`docs/examples/valve-control/`). A settings form built from a schema takes the package's own translations.
 - The install test (`scripts/install-test/`): the guide's own commands typed on an empty computer, then a browser up to the card on the
   Dashboard; first start, upgrade, aquarium, a new project. On release tags, by hand, and here - `make install-test`.
 - The guide says how to update to a new version.

@@ -128,6 +128,14 @@ Befehlsprotokoll ("via" der Prozess), durch die verbotenen Zustände und
 Verriegelungen. Der Port ist nur auf diesem Rechner erreichbar, solange
 `MODBUS_SERVER_BIND` keine Netzwerkadresse nennt.
 
+**Dieses System unter einem anderen.** Ein zentrales Rasbora, ein SCADA oder
+eine SPS kann einen Wert wünschen, entschieden wird trotzdem hier. Die Zentrale
+schreibt ihren Wunsch in ein Gerät Set point. Der Prozess **Central Wish** prüft
+ihn gegen Ihre Grenzen und trägt ihn in die Einstellung eines anderen Prozesses
+ein, zum Beispiel als Temperatur einer Heizung. Verstummt die Zentrale, gilt der
+letzte Wunsch noch so lange, wie Sie es festgelegt haben (sonst 10 Minuten),
+danach wieder der eigene Wert.
+
 Das Zahnrad in der Zeile einer Karte öffnet die Einstellungen ihres Prozesses
 direkt auf diesem Reiter: die Unit-ID (Gruppe und Node, Ordner, Bus und
 Node-ID), Schreibzugriffe an oder aus und die Tags - jeder mit seinem Gerät,

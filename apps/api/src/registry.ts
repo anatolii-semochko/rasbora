@@ -10,6 +10,7 @@ import { addEdgeXDevice, deleteEdgeXDevice, EdgeXError, getEdgeXDeviceProtocols,
 import { resolveAbsDir } from "./libraryCatalog.js";
 import { forgetDevice } from "./deviceReadErrors.js";
 import { logger } from "./logger.js";
+import { initialValue } from "./virtualInitial.js";
 import { withNodeHeartbeat, withNodeSamples } from "./nodeHeartbeat.js";
 
 // The Device Registry's writes through the API (Rasbora AI Assistant,
@@ -60,6 +61,8 @@ interface DeviceType {
   resource: string;
   readOnly: boolean;
   labels: string[];
+  // a virtual device's value before the first write (null - none fits its type)
+  initial: number | boolean | string | null;
   description: string;
 }
 
@@ -90,6 +93,11 @@ async function contractOf(dir: string): Promise<{ readOnly?: boolean } | null> {
   }
 }
 
+const virtualProtocols = (type: DeviceType): Record<string, Record<string, unknown>> => ({
+  backend: { mode: "virtual" },
+  ...(type.initial === null ? {} : { virtual: { [`initial.${type.resource}`]: type.initial } }),
+});
+
 /** A Library device type's EdgeX shape (its edgex-device-profile.yaml - one resource) and its contract's readOnly. */
 export async function deviceTypeOf(typeName: string): Promise<DeviceType> {
   const { dir, name } = await libraryDir("device", typeName);
@@ -99,7 +107,7 @@ export async function deviceTypeOf(typeName: string): Promise<DeviceType> {
     name: string;
     labels?: string[];
     description?: string;
-    deviceResources?: { name: string; properties?: { readWrite?: string } }[];
+    deviceResources?: { name: string; properties?: { readWrite?: string; valueType?: string; defaultValue?: string } }[];
   };
   const resource = profile.deviceResources?.[0];
   if (!profile.name || !resource) throw new RegistryError(`device type "${typeName}": its profile names no resource`);
@@ -112,6 +120,7 @@ export async function deviceTypeOf(typeName: string): Promise<DeviceType> {
     readOnly: (await contractOf(dir))?.readOnly ?? !String(resource.properties?.readWrite ?? "R").includes("W"),
     labels: profile.labels ?? [],
     description: profile.description ?? name,
+    initial: initialValue(resource.properties),
   };
 }
 
@@ -189,7 +198,7 @@ export async function createDevice(input: NewDevice, actorUserId: number, source
   for (let i = 2; (await pool.query("SELECT 1 FROM devices WHERE edgex_device_name = $1", [edgexName])).rowCount; i++) edgexName = `${base}-${i}`;
 
   const protocols: Record<string, Record<string, unknown>> =
-    backend === "virtual" ? { backend: { mode: "virtual" } } : { backend: { mode: "physical" }, transport: normalizeTransport(input.transport) };
+    backend === "virtual" ? virtualProtocols(type) : { backend: { mode: "physical" }, transport: normalizeTransport(input.transport) };
   try {
     await addEdgeXDevice({ name: edgexName, profileName: type.profileName, description: input.name, labels: type.labels, protocols });
   } catch (err) {
@@ -351,7 +360,9 @@ export async function setDeviceBinding(id: number, input: DeviceBinding, actorUs
   const name = await edgexNameOf(id);
   const current = await getEdgeXDeviceProtocols(name);
   if (!current) throw new RegistryError(`EdgeX has no device ${name}`, 409);
-  const protocols: Record<string, Record<string, unknown>> = { ...current, backend: { mode: backend } };
+  const { type } = (await pool.query<{ type: string }>("SELECT type FROM devices WHERE id = $1", [id])).rows[0];
+  const seed = backend === "virtual" && !current.virtual ? virtualProtocols(await deviceTypeOf(type)) : {};
+  const protocols: Record<string, Record<string, unknown>> = { ...current, ...seed, backend: { mode: backend } };
   if (transport) protocols.transport = transport;
   else delete protocols.transport;
   try {
