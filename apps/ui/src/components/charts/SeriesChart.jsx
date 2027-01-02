@@ -63,6 +63,9 @@ const niceLimit = (v) => {
 }
 
 const LIMIT_COLORS = { warning: 'var(--cui-warning)', critical: 'var(--cui-danger)' }
+const AXIS_TEXT_H = 9 // the axis's texts closer than this overlap, px
+// whose value is written on the axis first: a critical limit before a warning
+const outranks = (a, b) => !a.points && a.level === 'critical' && b.level !== 'critical'
 const LIMIT_REACH = 2 // a limit within this many times the day's reach widens the axis to show it
 
 /** A `combine` entry's series from the real ones (see the header). */
@@ -114,6 +117,14 @@ const SeriesChart = ({
   negate = [],
   combine = {},
   height,
+  // { [key]: [min, max] } - a fixed axis (a percentage), its limits always drawn at their place and named on it
+  range = {},
+  // read the history again this often, ms (a chart that stays on the screen)
+  refreshMs,
+  // the plot on a light tint (the scenes' own trends look so)
+  tint = false,
+  // the day's average and peak beside the label
+  summary = false,
 }) => {
   const contextH = useContext(ChartSize)
   const space = useContext(ChartSpace)
@@ -170,6 +181,12 @@ const SeriesChart = ({
     ),
   ].join(',')
   const combineSig = JSON.stringify(combine)
+  const [turn, setTurn] = useState(0)
+  useEffect(() => {
+    if (!refreshMs) return undefined
+    const timer = setInterval(() => setTurn((n) => n + 1), refreshMs)
+    return () => clearInterval(timer)
+  }, [refreshMs])
   useEffect(() => {
     let cancelled = false
     const start = new Date()
@@ -185,13 +202,14 @@ const SeriesChart = ({
         for (const [k, c] of Object.entries(spec))
           raw[k] = combineSeries(raw, c, start.getTime(), start.getTime() + 86_400_000)
         setSeries(raw)
+        setError(null)
         setReadAt(now)
       })
       .catch((err) => !cancelled && setError(err.message))
     return () => {
       cancelled = true
     }
-  }, [joined, combineSig])
+  }, [joined, combineSig, turn])
   if (error)
     return (
       <div className="small text-body-secondary">
@@ -226,20 +244,26 @@ const SeriesChart = ({
     const own = ks.flatMap((k) => limits[k] ?? [])
     const dataReach = Math.max(1e-9, ...data.map((v) => Math.abs(v)))
     // the limits near the day's values widen the axis; the far ones are only named
-    const near = (v) => Math.abs(v) <= dataReach * LIMIT_REACH
+    const fixed = ks.map((k) => range[k]).find(Boolean)
+    const near = (v) => Boolean(fixed) || Math.abs(v) <= dataReach * LIMIT_REACH
     const limitValues = own
       .flatMap((l) => (l.points ? l.points.map((p) => p.v) : [l.value]))
       .filter(near)
     const vs = [...data, ...limitValues]
     const reach = niceLimit(Math.max(0, ...vs.map((v) => Math.abs(v)))) || 1
-    const min = both ? -reach : niceLimit(Math.min(0, ...vs))
-    const max = both ? reach : niceLimit(Math.max(0, ...vs)) || 1
+    const min = fixed ? fixed[0] : both ? -reach : niceLimit(Math.min(0, ...vs))
+    const max = fixed ? fixed[1] : both ? reach : niceLimit(Math.max(0, ...vs)) || 1
     const y = (v) => PAD.top + ((max - v) / (max - min)) * (H - PAD.top - PAD.bottom)
     return {
       key,
       y,
       color: curves[0].color,
       label: labels[i],
+      fixed: Boolean(fixed),
+      stats:
+        summary && data.length
+          ? { avg: data.reduce((a, v) => a + v, 0) / data.length, peak: Math.max(...data) }
+          : null,
       min,
       max,
       // the zero line - in the middle for a signed series, wherever zero falls when the values cross it
@@ -259,6 +283,14 @@ const SeriesChart = ({
         far: l.points ? false : !near(l.value),
         value: l.value,
         y: l.points ? null : y(Math.max(min, Math.min(max, l.value))),
+        // its value on a fixed axis - not where it would sit on another one (the critical ones first)
+        named:
+          !l.points &&
+          [
+            PAD.top,
+            H - PAD.bottom,
+            ...all.filter((o) => outranks(o, l)).map((o) => y(o.value)),
+          ].every((o) => Math.abs(o - y(l.value)) >= AXIS_TEXT_H),
         path: l.points
           ? l.points
               .filter((p) => p.t >= t0 && p.t <= t1)
@@ -280,7 +312,8 @@ const SeriesChart = ({
       })),
     }
   })
-  if (lines.every((l) => l.curves.every((c) => !c.path)))
+  // nothing recorded yet: a chart on a fixed axis still shows it and its limits
+  if (lines.every((l) => !l.fixed && l.curves.every((c) => !c.path)))
     return <div className="small text-body-secondary">{tr('No points yet today.')}</div>
   // the hover line (the user, 2026-11-17 - as the aquarium's History): the time under the pointer, the
   // charts' values at it - the last point at or before it, none across a gap; only the day so far
@@ -370,9 +403,17 @@ const SeriesChart = ({
       {lines.map((l) => (
         <div key={l.key}>
           {(l.label || l.curves.some((c) => c.legend)) && (
-            <div className="small d-flex flex-wrap gap-3 align-items-baseline">
+            <div className="small d-flex flex-wrap column-gap-3 row-gap-0 align-items-baseline">
               {l.label && (
                 <span style={{ color: l.curves.length > 1 ? undefined : l.color }}>{l.label}</span>
+              )}
+              {l.stats && (
+                <span className="text-body-secondary">
+                  {tr('average {{avg}}, peak {{peak}}', {
+                    avg: fmtValue(l.stats.avg),
+                    peak: fmtValue(l.stats.peak),
+                  })}
+                </span>
               )}
               {l.curves
                 .filter((c) => c.legend)
@@ -394,6 +435,16 @@ const SeriesChart = ({
             onPointerMove={(e) => setHoverT(timeAt(e))}
             onPointerLeave={() => setHoverT(null)}
           >
+            {tint && (
+              <rect
+                x={PAD.left}
+                y={PAD.top}
+                width={W - PAD.left - PAD.right}
+                height={H - PAD.top - PAD.bottom}
+                fill="var(--cui-body-color)"
+                fillOpacity="0.03"
+              />
+            )}
             {[PAD.top, H - PAD.bottom].map((ly) => (
               <line
                 key={ly}
@@ -465,6 +516,11 @@ const SeriesChart = ({
                       strokeWidth="1.3"
                       strokeDasharray="6 4"
                     />
+                  )}
+                  {l.fixed && lim.named && (
+                    <text x={4} y={lim.y + 4} fontSize="10" fill={lim.color}>
+                      {+lim.value.toFixed(2)}
+                    </text>
                   )}
                   {lim.label && lim.path === null && (
                     <text

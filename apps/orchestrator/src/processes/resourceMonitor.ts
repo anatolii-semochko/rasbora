@@ -28,7 +28,8 @@
 import * as fs from "node:fs";
 import * as os from "node:os";
 
-import { apiClient, type MessageInput, type ProcessRecord } from "../apiClient.js";
+import { apiClient, type MessageInput, type ProcessRecord, type SeriesDeclaration } from "../apiClient.js";
+import { logger } from "../logger.js";
 
 // os.cpus() reports cumulative tick counts since boot, not a point-in-time
 // load - CPU% needs the delta between two samples, kept in module scope
@@ -56,19 +57,24 @@ function readCpuPercent(): number | undefined {
   return 100 - (idleDelta / totalDelta) * 100;
 }
 
-function readRamPercent(): number {
+const GB = 1024 ** 3;
+const round = (v: number, digits: number) => Number(v.toFixed(digits));
+
+// what the kernel could give to a program now (the file cache is given back on demand) - os.freemem() is
+// MemAvailable on Linux
+function readRam(): { percent: number; usedGb: number; totalGb: number } {
   const total = os.totalmem();
-  const free = os.freemem();
-  return ((total - free) / total) * 100;
+  const used = total - os.freemem();
+  return { percent: (used / total) * 100, usedGb: round(used / GB, 1), totalGb: round(total / GB, 1) };
 }
 
 const DISK_CHECK_INTERVAL_MS = 60_000;
 let lastDiskCheck = 0;
-let lastDiskPercent = 0;
+let lastDisk = { percent: 0, freeGb: 0 };
 
-function readDiskPercent(): number {
+function readDisk(): { percent: number; freeGb: number } {
   const now = Date.now();
-  if (now - lastDiskCheck < DISK_CHECK_INTERVAL_MS) return lastDiskPercent;
+  if (now - lastDiskCheck < DISK_CHECK_INTERVAL_MS) return lastDisk;
   lastDiskCheck = now;
 
   const stats = fs.statfsSync("/");
@@ -76,8 +82,8 @@ function readDiskPercent(): number {
   // Same formula `df` itself uses for its Use% column - bavail (blocks
   // available to unprivileged processes) rather than bfree in the
   // denominator, which accounts for the filesystem's reserved margin.
-  lastDiskPercent = (used / (used + stats.bavail)) * 100;
-  return lastDiskPercent;
+  lastDisk = { percent: (used / (used + stats.bavail)) * 100, freeGb: round((stats.bavail * stats.bsize) / GB, 1) };
+  return lastDisk;
 }
 
 const THERMAL_ZONES_DIR = "/sys/class/thermal";
@@ -150,6 +156,25 @@ const raisedAt = new Map<number, Map<string, number>>();
 const overSince = new Map<number, Map<string, number>>();
 const DEFAULT_RAISE_S = 30;
 
+// The history behind the panel's charts (2027-01-02): a point a minute, the disk - one in ten minutes.
+// Declared once per orchestrator run, tried again on a failure.
+const SERIES: SeriesDeclaration[] = [
+  { valueKey: "cpu", name: "CPU", unit: "%", kind: "gauge", mode: "period", periodS: 60 },
+  { valueKey: "ram", name: "RAM", unit: "%", kind: "gauge", mode: "period", periodS: 60 },
+  { valueKey: "disk", name: "Disk", unit: "%", kind: "gauge", mode: "period", periodS: 600 },
+  { valueKey: "temp", name: "CPU temperature", unit: "C", kind: "gauge", mode: "period", periodS: 60 },
+];
+const declared = new Set<number>();
+async function declareHistory(processId: number): Promise<void> {
+  if (declared.has(processId)) return;
+  try {
+    await apiClient.declareSeries(processId, SERIES);
+    declared.add(processId);
+  } catch (err) {
+    logger.warn({ processId, err }, "resource-monitor: failed to declare the series");
+  }
+}
+
 export async function runResourceMonitor(process: ProcessRecord): Promise<void> {
   const { cpuMax, ramMax, diskMax, tempMax, cpuWarnMax, ramWarnMax, diskWarnMax, tempWarnMax } = process.config;
   const hysteresis = Math.max(0, process.config.hysteresis ?? 0);
@@ -184,19 +209,24 @@ export async function runResourceMonitor(process: ProcessRecord): Promise<void> 
   };
 
   const cpu = readCpuPercent();
-  const ram = readRamPercent();
-  const disk = readDiskPercent();
+  const memory = readRam();
+  const space = readDisk();
+  const ram = memory.percent;
+  const disk = space.percent;
   const temp = readTempCelsius();
+  // the absolute figures beside the percentages
+  const sizes = { cores: os.cpus().length, ramUsedGb: memory.usedGb, ramTotalGb: memory.totalGb, diskFreeGb: space.freeGb };
+  await declareHistory(process.id);
 
   // First tick after a restart has no previous CPU sample yet - report a
   // safe reading and skip the critical/warning check just this once, rather
   // than flagging off the back of a misleading 0%.
   if (cpu === undefined) {
-    await apiClient.setMetrics(process.id, { cpu: 0, ram, disk, temp });
+    await apiClient.setMetrics(process.id, { cpu: 0, ram, disk, temp, ...sizes });
     return;
   }
 
-  await apiClient.setMetrics(process.id, { cpu, ram, disk, temp });
+  await apiClient.setMetrics(process.id, { cpu, ram, disk, temp, ...sizes });
 
   // `temp` omitted from `values` (rather than defaulted to e.g. 0) when no
   // thermal zone was readable - the METRICS loop below skips any key absent

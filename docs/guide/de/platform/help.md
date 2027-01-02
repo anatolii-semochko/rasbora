@@ -259,6 +259,8 @@ Die Temperatur im Raum und die eingestellte. Ändern Sie die eingestellte, wenn 
 
 Wie es dem Rechner selbst geht: Prozessor, Speicher, Festplatte, Temperatur. Bleibt etwas lange nahe am Limit, sehen Sie unter **Service - Datenbank** nach oder geben Sie dem System einen stärkeren Rechner.
 
+Der farbige Ring zeigt die Grenzen. Festgelegt werden sie unter **Prozesse**, in den Einstellungen des Ressourcenmonitors.
+
 <!-- help: weather modules/weather -->
 ## Das Wetter
 

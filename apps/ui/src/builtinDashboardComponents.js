@@ -36,13 +36,13 @@ dashboardRegistry.registerComponent({
   key: 'resourceMonitor.panel',
   help: 'resources',
   title: t('Resource monitor'),
-  description: t('CPU, RAM and disk of the host'),
+  description: t('The computer itself: processor, memory, disk, temperature'),
   processKind: 'resource-monitor',
   Component: lazy(() => import('./views/processes/ResourceMonitorPanel')),
   avatars: [
     {
       key: 'chart',
-      title: t('The live chart'),
+      title: t('Gauges'),
       Component: lazy(() => import('./views/processes/ResourceMonitorAvatar')),
     },
   ],

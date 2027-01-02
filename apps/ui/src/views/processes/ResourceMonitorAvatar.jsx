@@ -1,15 +1,19 @@
 import React from 'react'
-import ResourceLevelsChart from './ResourceLevelsChart'
-import { useResourceHistory } from './ResourceMonitorPanel'
+import ArcGauge from '../../components/indicators/ArcGauge'
+import { useResourceGroups } from './resourceGauges'
 
-// The Resource monitor's Dashboard avatar (dashboardRegistry.js `avatars`,
-// 2026-10-16): only its live CPU / RAM / disk chart, filling the card's
-// picture block.
+// The Resource monitor's Dashboard avatar (dashboardRegistry.js `avatars`): the computer's gauges, two in
+// a row, filling the card's picture block.
 const ResourceMonitorAvatar = ({ process }) => {
-  const { history } = useResourceHistory(process)
+  const [{ gauges }] = useResourceGroups(process)
   return (
-    <div className="position-absolute" style={{ inset: '0.5rem' }}>
-      <ResourceLevelsChart history={history} />
+    <div className="resource-avatar">
+      {gauges.map((g) => (
+        <div key={g.key}>
+          <ArcGauge {...g} />
+          <span>{g.label}</span>
+        </div>
+      ))}
     </div>
   )
 }

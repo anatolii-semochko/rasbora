@@ -5,6 +5,7 @@ import TemperatureProcessPanel from './views/processes/TemperatureProcessPanel'
 import HeartbeatControlPanel from './views/processes/HeartbeatControlPanel'
 import HeartbeatControlTestPanel from './views/processes/HeartbeatControlTestPanel'
 import ResourceMonitorPanel from './views/processes/ResourceMonitorPanel'
+import ResourceMonitorSettingsSection from './views/processes/ResourceMonitorSettingsSection'
 import ActiveBuzzerPanel from './views/processes/ActiveBuzzerPanel'
 import DataLoggerPanel from './views/processes/DataLoggerPanel'
 import AnnunciatorPanel from './views/processes/AnnunciatorPanel'
@@ -28,3 +29,4 @@ processTypeRegistry.registerPanel('alarm-annunciator', AnnunciatorPanel)
 processTypeRegistry.registerPanel('control-node', ControlNodePanel)
 
 processTypeRegistry.registerSettingsSection('alarm-annunciator', AnnunciatorSlotsSection, 'slots')
+processTypeRegistry.registerSettingsSection('resource-monitor', ResourceMonitorSettingsSection, '*')

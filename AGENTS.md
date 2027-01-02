@@ -1373,6 +1373,16 @@ a problem that cost us time and can happen to others gets a row. No error number
 
 ## 21. Resource Monitor (`resource-monitor` process kind)
 
+**The panel (redone 2027-01-02, the user)**: `ResourceMonitorPanel.jsx` - a tile per reading: `ArcGauge` (the value's arc in
+its zone's colour, the outer ring of the zones cut at the thresholds) and the day's `SeriesChart` with the same thresholds
+(`range` - a fixed axis, `refreshMs`, `tint`, `summary`). The readings - `resourceGauges.jsx`: the computer's, and where a
+`control-node` process exists its enclosure temperature / humidity, supply, fan with THAT process's own thresholds (only drawn
+here, nothing raised twice). The thresholds are edited in the process's settings (`ResourceMonitorSettingsSection.jsx`,
+Configuration), no longer on the panel. History: the process declares its series (`cpu`, `ram`, `temp` - a minute, `disk` -
+ten); the seriesLogger reads `metrics.values[key]`, else `metrics[key]` (`seriesValue.ts` - before it a process with plain
+metrics, the control node too, declared its series and never got a point). The Dashboard avatar - the computer's gauges.
+Older notes below about the live in-memory chart and the panel's steppers are history.
+
 A permanent host-health process (`apps/orchestrator/src/processes/
 resourceMonitor.ts`) — CPU/RAM/disk load, seeded by `apps/api/migrations/
 ..._seed-resource-monitor-process.ts` into a new "System" group, no

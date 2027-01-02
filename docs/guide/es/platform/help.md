@@ -259,6 +259,8 @@ La temperatura de la sala y la fijada. Cambie la fijada si tiene permiso; el cal
 
 Cómo está el propio ordenador: procesador, memoria, disco, temperatura. Si algo pasa mucho tiempo cerca del límite, mire en **Servicio - Base de datos** o dé al sistema un ordenador más potente.
 
+El anillo de color muestra los límites. Se fijan en **Procesos**, en los ajustes del monitor de recursos.
+
 <!-- help: weather modules/weather -->
 ## El tiempo
 

@@ -267,6 +267,11 @@ export interface ProcessMetrics {
   // entirely rather than sent as 0, which would read as "freezing" instead
   // of "unknown".
   temp?: number;
+  // the absolute figures beside the percentages (resourceMonitor.ts)
+  cores?: number;
+  ramUsedGb?: number;
+  ramTotalGb?: number;
+  diskFreeGb?: number;
 }
 
 export type MessageType = "warning" | "error" | "message";

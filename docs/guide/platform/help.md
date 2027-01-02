@@ -258,6 +258,8 @@ The temperature in the room and the one that is set. Change the set one if you m
 
 How the computer itself is doing: processor, memory, disk, temperature. Something near its limit for long is a reason to look at **Service - Database** or to give the system a stronger computer.
 
+The coloured ring shows the limits. They are set in **Processes**, in the Resource Monitor's settings.
+
 <!-- help: weather modules/weather -->
 ## The weather
 
