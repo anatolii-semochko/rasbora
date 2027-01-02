@@ -109,6 +109,19 @@ comando y la salida de `make ps`. Si el primer arranque falla, es un error que h
 `make down-all` lo detiene todo; los datos se conservan hasta el siguiente
 `make up-all`.
 
+## Actualizar a una versión nueva
+
+En la carpeta `rasbora`:
+
+```
+git pull
+make up-all
+```
+
+Los ajustes de `.env`, los datos y su Panel se conservan; la base de datos se
+actualiza sola al arrancar. Antes de un cambio grande guarde los
+ajustes en un archivo: **Servicio** -> **Base de datos** -> **Descargar estado**.
+
 ## Cómo seguir
 
 - [Su equipo](../your-equipment/): los mismos pasos para una máquina real: un

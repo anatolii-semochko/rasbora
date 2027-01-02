@@ -1,0 +1,60 @@
+name: Install test
+
+# Does Rasbora start by its own instructions - from `git clone` to the card on the Dashboard in a browser
+# (scripts/install-test/README.md). Not on every push: a release tag, and by hand (Actions -> Install test -> Run).
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "What to check"
+        type: choice
+        default: all
+        options: [all, first-start, upgrade, aquarium, new-project]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [first-start, upgrade, aquarium, new-project]
+    name: ${{ matrix.scenario }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push' || inputs.scenario == 'all' || inputs.scenario == matrix.scenario
+        with:
+          path: rasbora
+          fetch-depth: 0 # the previous release, for the upgrade
+
+      - uses: actions/checkout@v4
+        if: matrix.scenario == 'aquarium' && (github.event_name == 'push' || inputs.scenario == 'all' || inputs.scenario == 'aquarium')
+        with:
+          repository: ${{ github.repository_owner }}/rasbora-aquarium
+          path: rasbora-aquarium
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'push' || inputs.scenario == 'all' || inputs.scenario == matrix.scenario
+        with:
+          node-version: 22
+
+      - name: Start it by the instructions
+        if: github.event_name == 'push' || inputs.scenario == 'all' || inputs.scenario == matrix.scenario
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+        run: node rasbora/scripts/install-test/run.mjs "$SCENARIO" --aquarium "$GITHUB_WORKSPACE/rasbora-aquarium" --out "$GITHUB_WORKSPACE/out"
+
+      - name: Pictures and logs
+        if: always() && (github.event_name == 'push' || inputs.scenario == 'all' || inputs.scenario == matrix.scenario)
+        uses: actions/upload-artifact@v4
+        with:
+          name: install-${{ matrix.scenario }}
+          path: out
+          retention-days: 14

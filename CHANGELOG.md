@@ -5,6 +5,14 @@ them - `docs/DEVELOPMENT_LOG.md`; how everything works - `AGENTS.md`.
 
 ## Unreleased
 
+- The install test (`scripts/install-test/`): the guide's own commands typed on an empty computer, then a browser up to the card on the
+  Dashboard; first start, upgrade, aquarium, a new project. On release tags, by hand, and here - `make install-test`.
+- The guide says how to update to a new version.
+- `make new-project` stopped without a word on a computer where all the ports were free (found by the install test); it also picks
+  free ports for the Modbus TCP and OPC UA servers now.
+- Dashboard: a weather, heating, ledger or energy scene placed under the cards shows the card's own title, not the process's name.
+- Weather: the Dashboard opened right after the place was set showed dashes for 10 minutes - the first forecast is now looked at every 5 s;
+  a process with a forecast and no station no longer warns every second.
 - Remote systems (`docs/LINK.md`): another Rasbora, or a controller of any make, reports its objects here and is configured
   from here over a connection that comes and goes; its site opens no port. New process `remote-system`, `LINK_*` settings,
   core migration 121.
